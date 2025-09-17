@@ -1,0 +1,224 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* horizontal centering */
+  align-items: center;     /* vertical centering */
+  overflow: hidden; /* hide off-screen animation elements */
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(#6fb8ff 0%, #9fd6ff 55%, #ffffff 100%);
+}
+
+/* Sky layer */
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Clouds */
+.cloud {
+  position: absolute;
+  top: 10%;
+  width: 180px;
+  height: 60px;
+  background: #fff;
+  border-radius: 50px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+  animation: drift 60s linear infinite;
+  opacity: .9;
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  width: 100px;
+  height: 80px;
+  top: -30px;
+  left: 15px;
+  border-radius: 50%;
+}
+.cloud::after {
+  width: 120px;
+  height: 90px;
+  top: -40px;
+  left: 60px;
+}
+.cloud-1 { left: -200px; top: 20%; animation-duration: 70s; }
+.cloud-2 { left: -300px; top: 35%; animation-duration: 90s; animation-delay: -15s; transform: scale(1.2); }
+.cloud-3 { left: -250px; top: 55%; animation-duration: 80s; animation-delay: -35s; transform: scale(.85); }
+
+@keyframes drift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 600px)); }
+}
+
+
+.wheel {
+  border: 2px solid black;
+  border-radius: 50%;
+  margin-left: 50px;
+  position: absolute;
+  height: 55vw;
+  width: 55vw;
+  max-width: 500px;
+  max-height: 500px;
+  animation-name: wheel;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  background-color: rgba(255,255,255,0.35);
+  backdrop-filter: blur(1px);
+  z-index: 2; /* above sky */
+}
+
+.line {
+  background-color: black;
+  width: 50%;
+  height: 2px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0% 0%;
+}
+
+.line:nth-of-type(2) {
+  transform: rotate(60deg);
+}
+.line:nth-of-type(3) {
+  transform: rotate(120deg);
+}
+.line:nth-of-type(4) {
+  transform: rotate(180deg);
+}
+.line:nth-of-type(5) {
+  transform: rotate(240deg);
+}
+.line:nth-of-type(6) {
+  transform: rotate(300deg);
+}
+
+.cabin {
+  background-color: red;
+  width: 20%;
+  height: 20%;
+  position: absolute;
+  border: 2px solid;
+  transform-origin: 50% 0%;
+  animation: cabins 10s ease-in-out infinite;
+  z-index: 3; /* above wheel face */
+}
+
+/* SVG Bird system */
+.birds { position: absolute; inset: 0; z-index: 1; /* behind wheel (z 2) but above sky background */ }
+
+/* Each track controls horizontal travel */
+.bird-track {
+  position: absolute;
+  left: -80px; /* start just off screen */
+  width: 80px;
+  height: 60px;
+  animation: bird-fly linear infinite;
+  /* random-like vertical placement (overridden per nth) */
+  top: 30%;
+  pointer-events: none;
+}
+.bird-track.speed-1 { animation-duration: 26s; top: 22%; }
+.bird-track.speed-2 { animation-duration: 32s; top: 38%; animation-delay: -6s; }
+.bird-track.speed-3 { animation-duration: 38s; top: 54%; animation-delay: -14s; }
+
+/* The bird SVG itself */
+.svg-bird {
+  position: absolute;
+  width: 60px;
+  height: 30px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  animation: bird-bob 4s ease-in-out infinite;
+}
+.svg-bird .wing { animation: wing-flap .9s ease-in-out infinite; transform-origin: 30px 15px; }
+.svg-bird .wing.right { animation-delay: .15s; }
+.svg-bird.depth-1 { opacity: .9; }
+.svg-bird.depth-2 { opacity: .7; transform: translateY(-50%) scale(.85); }
+.svg-bird.depth-3 { opacity: .55; transform: translateY(-50%) scale(.7); }
+
+@keyframes bird-fly {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 200px)); }
+}
+@keyframes wing-flap {
+  0%,100% { transform: rotate(8deg); }
+  50% { transform: rotate(-24deg); }
+}
+@keyframes bird-bob {
+  0%,100% { margin-top: -4px; }
+  50% { margin-top: 4px; }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .cloud { transform: scale(.7); }
+  .cloud-2 { transform: scale(.9); }
+  .cloud-3 { transform: scale(.6); }
+  .wheel { height: 80vw; width: 80vw; }
+  .bird-track { animation-duration: 30s; }
+  .svg-bird { width: 46px; height: 24px; }
+}
+
+/* (Removed old fly + flap keyframes replaced by bird-fly & wing-flap) */
+
+.cabin:nth-of-type(1) {
+  right: -8.5%;
+  top: 50%;
+}
+.cabin:nth-of-type(2) {
+  right: 17%;
+  top: 93.5%;
+}
+.cabin:nth-of-type(3) {
+  right: 67%;
+  top: 93.5%;
+}
+.cabin:nth-of-type(4) {
+  left: -8.5%;
+  top: 50%;
+}
+.cabin:nth-of-type(5) {
+  left: 17%;
+  top: 7%;
+}
+.cabin:nth-of-type(6) {
+  right: 17%;
+  top: 7%;
+}
+
+@keyframes wheel {
+   0% {
+     transform: rotate(0deg);
+   }
+   100% {
+     transform: rotate(360deg);
+   }
+}
+
+@keyframes cabins {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    background-color: yellow;
+  }
+  50% {
+    background-color: purple;
+  }
+  75%{
+    background-color: yellow;
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Ferris Wheel</title>
+    <link rel="stylesheet" href="./styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
+  <body>
+    <div class="sky">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+      <div class="birds">
+        <!-- Each bird on its own horizontal track for independent timing -->
+        <div class="bird-track speed-1">
+          <svg class="bird svg-bird depth-1" viewBox="0 0 60 30" aria-hidden="true">
+            <path class="wing left" d="M5 20 Q18 5 30 15" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+            <path class="wing right" d="M30 15 Q42 5 55 20" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+            <circle class="body" cx="30" cy="17" r="3" fill="#222" />
+          </svg>
+        </div>
+        <div class="bird-track speed-2">
+          <svg class="bird svg-bird depth-2" viewBox="0 0 60 30" aria-hidden="true">
+            <path class="wing left" d="M5 20 Q18 5 30 15" fill="none" stroke="#2a2a2a" stroke-width="2" stroke-linecap="round"/>
+            <path class="wing right" d="M30 15 Q42 5 55 20" fill="none" stroke="#2a2a2a" stroke-width="2" stroke-linecap="round"/>
+            <circle class="body" cx="30" cy="17" r="3" fill="#2a2a2a" />
+          </svg>
+        </div>
+        <div class="bird-track speed-3">
+          <svg class="bird svg-bird depth-3" viewBox="0 0 60 30" aria-hidden="true">
+            <path class="wing left" d="M5 20 Q18 5 30 15" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+            <path class="wing right" d="M30 15 Q42 5 55 20" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+            <circle class="body" cx="30" cy="17" r="3" fill="#111" />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="wheel">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+
+      <div class="cabin"></div>
+      <div class="cabin"></div>
+      <div class="cabin"></div>
+      <div class="cabin"></div>
+      <div class="cabin"></div>
+      <div class="cabin"></div>
+    </div>
+  </body>
+</html>
